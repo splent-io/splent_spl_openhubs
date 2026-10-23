@@ -1,0 +1,131 @@
+// OpenHubs: a generic repository core with pluggable artifact types. uvlhub is one product of the line.
+// Version 1 is a transition model: it holds the packages that exist today, so every product of the line
+// validates now, and it moves towards the target model as the core becomes generic.
+//   - uvl groups featuremodel and flamapy until they merge into one uvl package.
+//   - captcha is abstract until a concrete captcha parent owns CaptchaService and the protected forms.
+//   - publicacion only offers zenodo until local_publication exists.
+//   - dataset => apikeys, explore => factlabel | rating and statistics => featuremodel | factlabel | rating
+//     are couplings of today's code, not of the line. Each one goes away with the release that removes it.
+features
+	openhubs_spl
+		mandatory
+			plataforma
+				mandatory
+					theme {org 'splent-io', package 'splent_feature_theme'}
+					settings {org 'splent-io', package 'splent_feature_settings'}
+					public {org 'splent-io', package 'splent_feature_public'}
+					session
+						alternative
+							session_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}
+							session_redis {org 'splent-io', package 'splent_feature_session_redis'}
+				optional
+					admin {org 'splent-io', package 'splent_feature_admin'}
+					mail {org 'splent-io', package 'splent_feature_mail'}
+					redis {org 'splent-io', package 'splent_feature_redis'}
+					nginx {org 'splent-io', package 'splent_feature_nginx'}
+					elasticsearch {org 'splent-io', package 'splent_feature_elasticsearch'}
+					autodeploy {org 'splent-io', package 'splent_feature_autodeploy'}
+					mailhog {org 'splent-io', package 'splent_feature_mailhog'}
+					phpmyadmin {org 'splent-io', package 'splent_feature_phpmyadmin'}
+			identidad
+				mandatory
+					auth {org 'splent-io', package 'splent_feature_auth'}
+				optional
+					profile {org 'splent-io', package 'splent_feature_profile'}
+						optional
+							academic_profile {org 'splent-io', package 'splent_feature_academic_profile'}
+					signup {org 'splent-io', package 'splent_feature_signup'}
+					reset {org 'splent-io', package 'splent_feature_reset'}
+					confirmemail {org 'splent-io', package 'splent_feature_confirmemail'}
+					identities {org 'splent-io', package 'splent_feature_identities'}
+						or
+							orcid {org 'splent-io', package 'splent_feature_orcid'}
+							github {org 'splent-io', package 'splent_feature_github'}
+					captcha
+						alternative
+							recaptcha {org 'splent-io', package 'splent_feature_recaptcha'}
+							cloudflare {org 'splent-io', package 'splent_feature_cloudflare'}
+							captcha_image {org 'splent-io', package 'splent_feature_captcha_image'}
+					apikeys {org 'splent-io', package 'splent_feature_apikeys'}
+			repositorio
+				mandatory
+					dataset {org 'splent-io', package 'splent_feature_dataset'}
+					hubfile {org 'splent-io', package 'splent_feature_hubfile'}
+					tipo_artefacto
+						or
+							uvl
+								mandatory
+									featuremodel {org 'splent-io', package 'splent_feature_featuremodel'}
+									flamapy {org 'splent-io', package 'splent_feature_flamapy'}
+								optional
+									factlabel {org 'splent-io', package 'splent_feature_factlabel'}
+									generator {org 'splent-io', package 'splent_feature_generator'}
+				optional
+					publicacion
+						or
+							zenodo {org 'splent-io', package 'splent_feature_zenodo'}
+					apidocs {org 'splent-io', package 'splent_feature_apidocs'}
+					rating {org 'splent-io', package 'splent_feature_rating'}
+					explore {org 'splent-io', package 'splent_feature_explore'}
+					search {org 'splent-io', package 'splent_feature_search'}
+					statistics {org 'splent-io', package 'splent_feature_statistics'}
+		optional
+			sitio
+				optional
+					team {org 'splent-io', package 'splent_feature_team'}
+					media {org 'splent-io', package 'splent_feature_media'}
+					legal {org 'splent-io', package 'splent_feature_legal'}
+					about {org 'splent-io', package 'splent_feature_about'}
+
+constraints
+	theme => settings
+	session_redis => redis
+	admin => auth
+	autodeploy => admin
+	mailhog => mail
+	profile => auth
+	academic_profile => profile
+	signup => auth
+	reset => auth
+	reset => mail
+	confirmemail => auth
+	confirmemail => mail
+	identities => auth
+	identities => profile
+	orcid => auth
+	orcid => identities
+	orcid => profile
+	github => auth
+	github => identities
+	github => profile
+	recaptcha => settings
+	cloudflare => settings
+	apikeys => auth
+	dataset => auth
+	// dataset carries the REST API until dataset_api splits it out.
+	dataset => apikeys
+	hubfile => auth
+	hubfile => dataset
+	featuremodel => dataset
+	featuremodel => hubfile
+	flamapy => hubfile
+	factlabel => hubfile
+	zenodo => auth
+	zenodo => dataset
+	apidocs => apikeys
+	rating => auth
+	rating => dataset
+	explore => dataset
+	explore => hubfile
+	explore => elasticsearch
+	// The discovery features read UVL metrics directly until they take facets from a registry.
+	explore => factlabel
+	explore => rating
+	search => elasticsearch
+	statistics => dataset
+	statistics => hubfile
+	statistics => factlabel
+	statistics => featuremodel
+	statistics => rating
+	media => auth
+	team => media

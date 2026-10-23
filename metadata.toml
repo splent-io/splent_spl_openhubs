@@ -1,0 +1,10 @@
+[spl]
+name = "openhubs_spl"
+description = "Open research data hubs: a generic repository core (datasets, files, publication, discovery) with pluggable artifact types, of which UVL feature models are the first, and the identity, site and platform features every hub picks from"
+
+[spl.uvl]
+mirror = "uvlhub.io"
+doi = ""
+concept_doi = ""
+version = ""
+file = "openhubs_spl.uvl"
