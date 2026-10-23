@@ -4,7 +4,7 @@ description = "Open research data hubs: a generic repository core (datasets, fil
 
 [spl.uvl]
 mirror = "uvlhub.io"
-doi = "10.5281/zenodo.23592345"
+doi = "10.5281/zenodo.23604003"
 concept_doi = ""
-version = "2"
+version = "3"
 file = "openhubs_spl.uvl"
