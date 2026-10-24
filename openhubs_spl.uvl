@@ -32,6 +32,7 @@ features
 					nginx {org 'splent-io', package 'splent_feature_nginx'}
 					elasticsearch {org 'splent-io', package 'splent_feature_elasticsearch'}
 					autodeploy {org 'splent-io', package 'splent_feature_autodeploy'}
+					backup {org 'splent-io', package 'splent_feature_backup'}
 					mailhog {org 'splent-io', package 'splent_feature_mailhog'}
 					phpmyadmin {org 'splent-io', package 'splent_feature_phpmyadmin'}
 			identidad
