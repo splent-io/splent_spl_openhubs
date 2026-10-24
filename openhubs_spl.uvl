@@ -115,6 +115,8 @@ constraints
 	featuremodel => dataset
 	featuremodel => hubfile
 	flamapy => hubfile
+	// flamapy asks dataset who may read a derived format (its access policy).
+	flamapy => dataset
 	factlabel => hubfile
 	zenodo => auth
 	zenodo => dataset
