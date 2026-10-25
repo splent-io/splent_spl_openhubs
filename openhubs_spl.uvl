@@ -13,6 +13,9 @@
 //   - explore searches the database when the product has no elasticsearch (explore 0.7.0), so a light hub runs
 //     no search node and explore no longer requires it. search, the catalog's, still does.
 //   - citation (H9) cites and describes dataset's records: optional, and nothing requires it.
+//   - hub_shell (H12) is the shell every hub shares, extracted from the products' own layouts: the application and
+//     public layouts, the sidebar from the menu registry, the header, the footer and the error pages, on theme's
+//     site object and tokens. It is mandatory: a hub is drawn in it, and a product names its brand in parameters.
 // The children of the concrete parents (profile, identities, captcha) import their parent. Their constraints
 // repeat what the tree says because the load order and the import check read the constraints alone.
 // A node with a param attribute and no package stands for a value of a feature's parameter (uvl = true in its
@@ -38,6 +41,7 @@ features
 					theme {org 'splent-io', package 'splent_feature_theme'}
 					settings {org 'splent-io', package 'splent_feature_settings'}
 					public {org 'splent-io', package 'splent_feature_public'}
+					hub_shell {org 'splent-io', package 'splent_feature_hub_shell'}
 					session
 						alternative
 							session_filesystem {org 'splent-io', package 'splent_feature_session_filesystem'}
@@ -138,6 +142,9 @@ features
 
 constraints
 	theme => settings
+	// The shell draws theme's site object and tokens, and the account signed in, so it loads after both.
+	hub_shell => theme
+	hub_shell => auth
 	session_redis => redis
 	admin => auth
 	autodeploy => admin
