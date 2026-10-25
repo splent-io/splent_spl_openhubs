@@ -28,6 +28,10 @@
 // (observability 0.1.0): where a product's errors go and who its alerts reach (D20).
 // legacy_urls keeps the addresses a hub used to answer answering: a 301 or 308 to where they went, or 410
 // (CO-2, an optional feature by D10).
+// dataset_transfer offers a dataset and its versions to another account (DL-17, an optional feature by D10): an
+// inbox in the account area, a mail with a signed link, one answer whether or not the account exists, offers that
+// lapse and a daily limit. dataset moves the lineage once an offer is accepted, and keeps no offers since 0.14.0,
+// so a hub without dataset_transfer has no transfers; with dataset_api too, API v1 serves their routes.
 // tipo_artefacto is the or-group of the kinds of file a hub takes (H11): uvl, the UVL layer, and generic_files,
 // hubfile's generic file type, which takes the extensions HUBFILE_FILE_EXTENSIONS names (["*"] for any file).
 // generic_files has no package: it stands for that parameter when its list is not empty, so a hub of files of
@@ -125,6 +129,7 @@ features
 				optional
 					curation {org 'splent-io', package 'splent_feature_curation'}
 					legacy_urls {org 'splent-io', package 'splent_feature_legacy_urls'}
+					dataset_transfer {org 'splent-io', package 'splent_feature_dataset_transfer'}
 					dataset_api {org 'splent-io', package 'splent_feature_dataset_api'}
 					apidocs {org 'splent-io', package 'splent_feature_apidocs'}
 					rating {org 'splent-io', package 'splent_feature_rating'}
@@ -209,6 +214,11 @@ constraints
 	curation => dataset
 	// The screen of the old addresses is for administrators.
 	legacy_urls => auth
+	// dataset_transfer offers dataset's lineages and asks dataset to move one once it is accepted, mails the offer
+	// through mail's MailService, and its pages are for signed-in accounts, so it loads after the three.
+	dataset_transfer => dataset
+	dataset_transfer => auth
+	dataset_transfer => mail
 	rating => auth
 	rating => dataset
 	explore => dataset
