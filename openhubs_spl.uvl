@@ -10,6 +10,8 @@
 //     in a product with apikeys and without dataset_api, for one minor.
 //   - explore and statistics name no artifact type and no rating (H8): uvl, factlabel and rating fill their
 //     registries of facets, orders and dashboard slots when the product has them, so neither requires them.
+//   - explore searches the database when the product has no elasticsearch (explore 0.7.0), so a light hub runs
+//     no search node and explore no longer requires it. search, the catalog's, still does.
 //   - citation (H9) cites and describes dataset's records: optional, and nothing requires it.
 // The children of the concrete parents (profile, identities, captcha) import their parent. Their constraints
 // repeat what the tree says because the load order and the import check read the constraints alone.
@@ -204,7 +206,6 @@ constraints
 	rating => dataset
 	explore => dataset
 	explore => hubfile
-	explore => elasticsearch
 	search => elasticsearch
 	statistics => dataset
 	// citation describes dataset's records and fills the slots of its dataset page, so it loads after it.
