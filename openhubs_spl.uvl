@@ -210,5 +210,7 @@ constraints
 	statistics => dataset
 	// citation describes dataset's records and fills the slots of its dataset page, so it loads after it.
 	citation => dataset
+	// Its limit on the costly answers counts in auth's shared throttle (citation 0.2.0, CT-3).
+	citation => auth
 	media => auth
 	team => media
