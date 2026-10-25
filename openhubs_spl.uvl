@@ -23,6 +23,11 @@
 // (observability 0.1.0): where a product's errors go and who its alerts reach (D20).
 // legacy_urls keeps the addresses a hub used to answer answering: a 301 or 308 to where they went, or 410
 // (CO-2, an optional feature by D10).
+// tipo_artefacto is the or-group of the kinds of file a hub takes (H11): uvl, the UVL layer, and generic_files,
+// hubfile's generic file type, which takes the extensions HUBFILE_FILE_EXTENSIONS names (["*"] for any file).
+// generic_files has no package: it stands for that parameter when its list is not empty, so a hub of files of
+// any kind (filehub_splent) selects it from its value and leaves uvl out. A hub may take both; neither is a hub
+// that takes no file at all, which the group refuses.
 features
 	openhubs_spl
 		mandatory
@@ -110,6 +115,7 @@ features
 								optional
 									factlabel {org 'splent-io', package 'splent_feature_factlabel'}
 									generator {org 'splent-io', package 'splent_feature_generator'}
+							generic_files {param 'HUBFILE_FILE_EXTENSIONS'}
 				optional
 					curation {org 'splent-io', package 'splent_feature_curation'}
 					legacy_urls {org 'splent-io', package 'splent_feature_legacy_urls'}
