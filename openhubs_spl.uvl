@@ -5,7 +5,9 @@
 //   - publicacion is mandatory and an or-group of the publication providers (dataset's DepositionProvider, H6):
 //     zenodo deposits on Zenodo with a DOI, local_publication publishes on the hub with an identifier of its own.
 //     A product installs one or both, and each dataset is published through one of them.
-//   - dataset => apikeys is a coupling of today's code, not of the line. It goes away with dataset_api (H7).
+//   - dataset_api (H7) is the REST API of the datasets, out of dataset: dataset_api => apikeys, and dataset no
+//     longer requires apikeys. A hub without an API leaves both out. dataset 0.11.0 still serves the API itself
+//     in a product with apikeys and without dataset_api, for one minor.
 //   - explore and statistics name no artifact type and no rating (H8): uvl, factlabel and rating fill their
 //     registries of facets, orders and dashboard slots when the product has them, so neither requires them.
 //   - citation (H9) cites and describes dataset's records: optional, and nothing requires it.
@@ -111,6 +113,7 @@ features
 				optional
 					curation {org 'splent-io', package 'splent_feature_curation'}
 					legacy_urls {org 'splent-io', package 'splent_feature_legacy_urls'}
+					dataset_api {org 'splent-io', package 'splent_feature_dataset_api'}
 					apidocs {org 'splent-io', package 'splent_feature_apidocs'}
 					rating {org 'splent-io', package 'splent_feature_rating'}
 					explore {org 'splent-io', package 'splent_feature_explore'}
@@ -163,8 +166,10 @@ constraints
 	captcha_on_reset => reset
 	apikeys => auth
 	dataset => auth
-	// dataset carries the REST API until dataset_api splits it out.
-	dataset => apikeys
+	// The REST API of the datasets takes apikeys' tokens, and serves what dataset holds, so it loads after both.
+	dataset_api => apikeys
+	dataset_api => auth
+	dataset_api => dataset
 	// The best rated first is rating's order of the home page.
 	home_most_rated => rating
 	// A curated hub reviews what the accounts it does not trust publish: curation is its reviewer
