@@ -2,7 +2,7 @@
 
 [line]
 name = "openhubs_spl"
-version = "1.1.2"
+version = "1.2.0"
 date = "2026-12-30"
 repository = "splent-io/splent_spl_openhubs"
 
@@ -14,8 +14,8 @@ file = "openhubs_spl.uvl"
 
 [runtime]
 gunicorn = ">=23,<24"
-splent_framework = "1.47.0"
-splent_cli = "1.96.2"
+splent_framework = "1.49.0"
+splent_cli = "1.98.0"
 
 [features.about]
 package = "splent_io/splent_feature_about"
@@ -71,7 +71,7 @@ needs = [
 
 [features.captcha_image]
 package = "splent_io/splent_feature_captcha_image"
-version = "v0.3.3"
+version = "v0.4.0"
 needs = [
     "captcha",
 ]
@@ -86,11 +86,11 @@ version = "v1.11.2"
 
 [features.signup]
 package = "splent_io/splent_feature_signup"
-version = "v0.7.1"
+version = "v0.8.0"
 
 [features.nginx]
 package = "splent_io/splent_feature_nginx"
-version = "v1.7.2"
+version = "v1.9.0"
 
 [features.theme]
 package = "splent_io/splent_feature_theme"
@@ -198,7 +198,7 @@ always = true
 
 [features.media]
 package = "splent_io/splent_feature_media"
-version = "v0.17.1"
+version = "v0.19.0"
 
 [features.team]
 package = "splent_io/splent_feature_team"
@@ -213,7 +213,7 @@ version = "v0.10.1"
 
 [features.auth]
 package = "splent_io/splent_feature_auth"
-version = "v1.30.2"
+version = "v1.31.0"
 always = true
 
 [features.profile]
@@ -229,7 +229,7 @@ needs = [
 
 [features.reset]
 package = "splent_io/splent_feature_reset"
-version = "v2.6.1"
+version = "v2.7.0"
 needs = [
     "mail",
 ]
@@ -240,12 +240,12 @@ version = "v1.10.2"
 
 [features.hubfile]
 package = "splent_io/splent_feature_hubfile"
-version = "v0.15.2"
+version = "v0.17.0"
 always = true
 
 [features.dataset]
 package = "splent_io/splent_feature_dataset"
-version = "v0.20.2"
+version = "v0.21.0"
 always = true
 
 [features.generator]
