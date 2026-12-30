@@ -2,8 +2,8 @@
 
 [line]
 name = "openhubs_spl"
-version = "1.0.0"
-date = "2026-12-29"
+version = "1.1.0"
+date = "2026-12-30"
 repository = "splent-io/splent_spl_openhubs"
 
 [model]
@@ -14,12 +14,12 @@ file = "openhubs_spl.uvl"
 
 [runtime]
 gunicorn = ">=23,<24"
-splent_framework = "1.46.0"
-splent_cli = "1.86.0"
+splent_framework = "1.47.0"
+splent_cli = "1.95.0"
 
 [features.about]
 package = "splent_io/splent_feature_about"
-version = "v0.6.1"
+version = "v0.6.2"
 
 [features.academic_profile]
 package = "splent_io/splent_feature_academic_profile"
@@ -37,7 +37,7 @@ needs = [
 
 [features.legal]
 package = "splent_io/splent_feature_legal"
-version = "v0.5.2"
+version = "v0.5.3"
 
 [features.local_publication]
 package = "splent_io/splent_feature_local_publication"
@@ -94,7 +94,7 @@ version = "v1.7.1"
 
 [features.theme]
 package = "splent_io/splent_feature_theme"
-version = "v0.19.0"
+version = "v0.20.0"
 always = true
 
 [features.public]
@@ -202,7 +202,7 @@ version = "v0.17.0"
 
 [features.team]
 package = "splent_io/splent_feature_team"
-version = "v0.13.1"
+version = "v0.13.2"
 needs = [
     "media",
 ]
