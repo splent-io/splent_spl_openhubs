@@ -1,0 +1,9 @@
+// What a product chooses about the files of a hub. Every node stands for
+// a value of [tool.splent.config], with uvl = true in config_schema.
+features
+	hubfile {org 'splent-io', package 'splent_feature_hubfile'}
+		mandatory
+			Integer hubfile_file_max_mb {param 'HUBFILE_FILE_MAX_SIZE'}
+			Integer hubfile_zip_max_mb {param 'HUBFILE_ZIP_MAX_SIZE'}
+		optional
+			hubfile_generic_files {param 'HUBFILE_FILE_EXTENSIONS'}

@@ -5,7 +5,7 @@ owner = "drorganvidez"
 
 [spl.uvl]
 mirror = "uvlhub.io"
-doi = "10.5281/zenodo.23859989"
+doi = "10.5281/zenodo.25837152"
 concept_doi = ""
-version = "11"
+version = "12"
 file = "openhubs_spl.uvl"

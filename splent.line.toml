@@ -2,14 +2,14 @@
 
 [line]
 name = "openhubs_spl"
-version = "1.2.0"
-date = "2026-12-30"
+version = "1.2.1"
+date = "2026-12-31"
 repository = "splent-io/splent_spl_openhubs"
 
 [model]
 mirror = "uvlhub.io"
-doi = "10.5281/zenodo.23859989"
-version = "11"
+doi = "10.5281/zenodo.25837152"
+version = "12"
 file = "openhubs_spl.uvl"
 
 [runtime]

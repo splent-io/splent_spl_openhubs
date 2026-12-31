@@ -40,6 +40,10 @@
 // generic_files has no package: it stands for that parameter when its list is not empty, so a hub of files of
 // any kind (filehub_splent) selects it from its value and leaves uvl out. A hub may take both; neither is a hub
 // that takes no file at all, which the group refuses.
+imports
+	models.hubfile as hubfile
+	models.media as media
+	models.nginx as nginx
 features
 	openhubs_spl
 		mandatory
@@ -58,7 +62,7 @@ features
 					admin {org 'splent-io', package 'splent_feature_admin'}
 					mail {org 'splent-io', package 'splent_feature_mail'}
 					redis {org 'splent-io', package 'splent_feature_redis'}
-					nginx {org 'splent-io', package 'splent_feature_nginx'}
+					nginx.nginx
 					elasticsearch {org 'splent-io', package 'splent_feature_elasticsearch'}
 					autodeploy {org 'splent-io', package 'splent_feature_autodeploy'}
 					backup {org 'splent-io', package 'splent_feature_backup'}
@@ -118,7 +122,7 @@ features
 									publish_open {value 'open'}
 									publish_verified {value 'verified'}
 									publish_curated {value 'curated'}
-					hubfile {org 'splent-io', package 'splent_feature_hubfile'}
+					hubfile.hubfile
 					publicacion
 						or
 							zenodo {org 'splent-io', package 'splent_feature_zenodo'}
@@ -145,7 +149,7 @@ features
 			sitio
 				optional
 					team {org 'splent-io', package 'splent_feature_team'}
-					media {org 'splent-io', package 'splent_feature_media'}
+					media.media
 					legal {org 'splent-io', package 'splent_feature_legal'}
 					about {org 'splent-io', package 'splent_feature_about'}
 
@@ -200,14 +204,14 @@ constraints
 	// A curated hub reviews what the accounts it does not trust publish: curation is its reviewer
 	// (dataset's PublicationReviewer), and dataset refuses to start curated without it.
 	publish_curated => curation
-	hubfile => auth
-	hubfile => dataset
+	hubfile.hubfile => auth
+	hubfile.hubfile => dataset
 	// uvl extends hubfile's Hubfile and asks dataset who may read a model
 	// (its access policy), so it loads after both.
 	uvl => auth
 	uvl => dataset
-	uvl => hubfile
-	factlabel => hubfile
+	uvl => hubfile.hubfile
+	factlabel => hubfile.hubfile
 	// factlabel fills statistics' corpus panels from the datasets it reads.
 	factlabel => dataset
 	// The providers implement dataset's DepositionProvider (dataset 0.7.0), so they load after it.
@@ -232,5 +236,10 @@ constraints
 	citation => dataset
 	// Its limit on the costly answers counts in auth's shared throttle (citation 0.2.0, CT-3).
 	citation => auth
-	media => auth
-	team => media
+	media.media => auth
+	team => media.media
+	// What the features ask of each other. Written by splent spl:release.
+	nginx.nginx & hubfile.hubfile => nginx.nginx_max_body_mb >= hubfile.hubfile_file_max_mb
+	nginx.nginx & hubfile.hubfile => nginx.nginx_max_body_mb >= hubfile.hubfile_zip_max_mb
+	nginx.nginx & media.media => nginx.nginx_max_body_mb >= media.media_max_upload_mb
+	// End of what spl:release writes.
